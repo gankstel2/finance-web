@@ -1,0 +1,198 @@
+:root {
+  --page: #ece9e2;
+  --card: #ffffff;
+  --card-2: #f6f4ef;
+  --text: #2b2a25;
+  --text-2: #5f5d56;
+  --muted: #908e85;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-2: rgba(0, 0, 0, 0.14);
+
+  --income: #2f9e6b;
+  --income-bg: rgba(47, 158, 107, 0.12);
+  --expense: #d4574e;
+  --expense-bg: rgba(212, 87, 78, 0.12);
+  --warning: #b9822a;
+  --warning-bg: rgba(185, 130, 42, 0.13);
+  --accent: #3a4fb8;
+  --accent-bg: rgba(58, 79, 184, 0.12);
+  --on-accent: #ffffff;
+
+  --radius: 12px;
+  --radius-lg: 16px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #1a1916;
+    --card: #26241f;
+    --card-2: #2f2d27;
+    --text: #e8e5db;
+    --text-2: #b7b4aa;
+    --muted: #908e85;
+    --border: rgba(255, 255, 255, 0.10);
+    --border-2: rgba(255, 255, 255, 0.16);
+
+    --income: #4fc08d;
+    --income-bg: rgba(79, 192, 141, 0.15);
+    --expense: #e87a72;
+    --expense-bg: rgba(232, 122, 114, 0.15);
+    --warning: #e0b15a;
+    --warning-bg: rgba(224, 177, 90, 0.15);
+    --accent: #7385f2;
+    --accent-bg: rgba(115, 133, 242, 0.16);
+    --on-accent: #15151a;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root { height: 100%; }
+
+body {
+  font-family: 'IBM Plex Sans Thai', system-ui, sans-serif;
+  background: var(--page);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.num { font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+
+/* ---- app shell: ขนาดมือถือ จัดกลางจอบนเดสก์ท็อป ---- */
+.app {
+  max-width: 440px;
+  margin: 0 auto;
+  min-height: 100%;
+  background: var(--card-2);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+.screen { flex: 1; padding-bottom: 88px; }
+.screen-pad { padding: 16px; }
+
+/* ---- cards & rows ---- */
+.card {
+  background: var(--card);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.card-flat { background: var(--card-2); }
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 0.5px solid var(--border);
+}
+.row:last-child { border-bottom: none; }
+.row-grow { flex: 1; min-width: 0; }
+.row-grow p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.icon-tile {
+  width: 38px; height: 38px; border-radius: 10px;
+  display: grid; place-items: center; flex-shrink: 0;
+  background: var(--accent-bg); color: var(--accent);
+}
+
+/* ---- text helpers ---- */
+.h1 { font-size: 19px; font-weight: 600; }
+.h2 { font-size: 15px; font-weight: 600; }
+.label { font-size: 12px; color: var(--text-2); }
+.muted { color: var(--muted); font-size: 12px; }
+.income { color: var(--income); }
+.expense { color: var(--expense); }
+.warn { color: var(--warning); }
+.accent { color: var(--accent); }
+
+/* ---- badges ---- */
+.badge {
+  font-size: 11px; font-weight: 500;
+  padding: 3px 8px; border-radius: 6px;
+  background: var(--card-2); color: var(--text-2);
+  white-space: nowrap;
+}
+.badge.b-accent { background: var(--accent-bg); color: var(--accent); }
+.badge.b-warn { background: var(--warning-bg); color: var(--warning); }
+.badge.b-income { background: var(--income-bg); color: var(--income); }
+
+/* ---- buttons & inputs ---- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: 100%; padding: 13px; border: none; border-radius: var(--radius);
+  background: var(--accent); color: var(--on-accent);
+  font: inherit; font-weight: 600; font-size: 15px; cursor: pointer;
+}
+.btn:active { transform: scale(0.99); }
+.btn-ghost { background: var(--card-2); color: var(--text); border: 0.5px solid var(--border); }
+.btn:disabled { opacity: 0.55; cursor: default; }
+
+.input, .select {
+  width: 100%; padding: 12px 14px; font: inherit;
+  background: var(--card); color: var(--text);
+  border: 0.5px solid var(--border-2); border-radius: 10px;
+  outline: none;
+}
+.input:focus, .select:focus { border-color: var(--accent); }
+.field { margin-bottom: 14px; }
+.field > label { display: block; font-size: 13px; color: var(--text-2); margin-bottom: 6px; }
+
+/* ---- segmented toggle ---- */
+.seg { display: flex; background: var(--card-2); border-radius: 10px; padding: 4px; gap: 4px; }
+.seg button {
+  flex: 1; padding: 9px; border: none; border-radius: 7px;
+  background: transparent; color: var(--text-2); font: inherit; font-weight: 500; cursor: pointer;
+}
+.seg button.on-expense { background: var(--expense-bg); color: var(--expense); }
+.seg button.on-income { background: var(--income-bg); color: var(--income); }
+
+/* ---- top bar ---- */
+.topbar {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px; position: sticky; top: 0; z-index: 5;
+  background: color-mix(in srgb, var(--card-2) 88%, transparent);
+  backdrop-filter: blur(8px);
+}
+.topbar .h1 { flex: 1; }
+.iconbtn {
+  background: none; border: none; color: var(--text-2);
+  font-size: 22px; line-height: 1; cursor: pointer; padding: 2px;
+}
+
+/* ---- bottom nav ---- */
+.nav {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 440px;
+  display: flex; align-items: center; justify-content: space-around;
+  padding: 10px 8px calc(10px + env(safe-area-inset-bottom));
+  background: var(--card); border-top: 0.5px solid var(--border);
+}
+.nav a { color: var(--muted); font-size: 23px; text-decoration: none; line-height: 1; }
+.nav a.active { color: var(--accent); }
+.fab {
+  width: 48px; height: 48px; border-radius: 50%; margin-top: -24px;
+  background: var(--accent); color: var(--on-accent);
+  display: grid; place-items: center; font-size: 26px;
+  border: 3px solid var(--card); box-shadow: var(--shadow); text-decoration: none;
+}
+
+/* ---- misc ---- */
+.amount-hero { font-size: 30px; font-weight: 600; }
+.stack > * + * { margin-top: var(--gap, 14px); }
+.spinner {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 2px solid var(--border-2); border-top-color: var(--accent);
+  animation: spin 0.7s linear infinite; margin: 40px auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.empty { text-align: center; color: var(--muted); padding: 36px 16px; font-size: 14px; }
+.err { color: var(--expense); font-size: 13px; margin-top: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition: none !important; }
+}
